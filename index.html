@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Metropolitan University student self-service kiosk demo">
+  <title>Metropolitan University | Student Kiosk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login screen: this is a front-end demo with no real authentication. -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-brand">
+      <div class="brand-mark">MU</div>
+      <p class="eyebrow">METROPOLITAN UNIVERSITY</p>
+      <h1>Welcome to Student Kiosk</h1>
+      <p class="muted">One place for your academic and campus services.</p>
+    </div>
+    <form id="loginForm" class="login-card">
+      <div class="login-icon">▣</div>
+      <h2>Sign in</h2>
+      <p class="muted">Enter any student ID and password to explore the kiosk.</p>
+      <label for="username">Student ID</label>
+      <input id="username" name="username" type="text" placeholder="e.g. 2022-CS-184" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter any password" required>
+      <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+      <p class="demo-note">Demo only: any non-empty password will work.</p>
+      <p id="loginMessage" class="form-message" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="university-brand">
+        <div class="brand-mark small">MU</div>
+        <div><strong>Metropolitan University</strong><span><i class="online-dot"></i> Online · Campus Kiosk Terminal #04</span></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="time-pill"><span>◷</span> <strong id="clock">--:--</strong></div>
+        <button class="icon-button" id="fontDown" aria-label="Decrease text size">A−</button>
+        <button class="icon-button" id="fontUp" aria-label="Increase text size">A+</button>
+        <button class="icon-button language-button" id="languageButton">EN</button>
+        <button class="btn btn-danger" id="endSession">↪ End Session</button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <p class="sidebar-heading">STUDENT SERVICES</p>
+        <nav id="navigation" aria-label="Student services">
+          <button class="nav-link active" data-page="dashboard"><span>⌂</span> Home / Dashboard</button>
+          <button class="nav-link" data-page="profile"><span>▣</span> Student Profile</button>
+          <button class="nav-link" data-page="timetable"><span>▦</span> Timetable & Classes</button>
+          <button class="nav-link" data-page="attendance"><span>☑</span> Attendance Tracker</button>
+          <button class="nav-link" data-page="results"><span>◇</span> Results & CGPA</button>
+          <button class="nav-link" data-page="fees"><span>▤</span> Fee Status & Payments</button>
+          <button class="nav-link" data-page="announcements"><span>♢</span> Announcements & Notices</button>
+          <button class="nav-link" data-page="documents"><span>▣</span> Document Dispenser</button>
+          <button class="nav-link" data-page="help"><span>ⓘ</span> Help & Support</button>
+        </nav>
+        <div class="sidebar-student">
+          <div class="avatar">AK</div>
+          <div><strong>Ayesha Khan</strong><span>Student · 2022-CS-184</span></div>
+        </div>
+        <p class="sidebar-foot">Student Self-Service Portal</p>
+      </aside>
+
+      <main class="main-content">
+        <div class="page-heading">
+          <div><p class="eyebrow" id="pageEyebrow">STUDENT PORTAL</p><h1 id="pageTitle">Home / Dashboard</h1><p id="pageSubtitle" class="muted">Your academic overview at a glance.</p></div>
+          <span class="term-chip">Fall 2024 · 6th Semester</span>
+        </div>
+        <section id="pageContent" aria-live="polite"></section>
+      </main>
+    </div>
+    <footer class="footer">
+      <span>Campus Security: (555) 019-9111</span><span>IT Helpdesk: Ext. 4357</span><span>Privacy: Session data clears on logout</span><span>Terminal ID: KIOSK-LIB-04</span>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
